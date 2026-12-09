@@ -1152,3 +1152,229 @@ img {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+/* Plain post figures (image + caption) */
+.post-detail figure.fig {
+  margin: 1.6em 0;
+  text-align: center;
+}
+
+.post-detail figure.fig img {
+  border-radius: 10px;
+}
+
+.post-detail figure.fig figcaption {
+  margin-top: 8px;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.post-detail figure.fig.placeholder div {
+  padding: 3em 1em;
+  border: 2px dashed var(--muted);
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+/* Interactive rig schematic (src/scripts/rig.ts); parts use the --il-* palette below */
+.rig {
+  --rig-base: var(--il-paper); /* what the gas tints are mixed into */
+  margin: 1.6em 0;
+}
+
+:root[data-theme='dark'] .rig {
+  --rig-base: #50575f;
+}
+
+.rig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.rig .wire path { fill: none; stroke: var(--il-muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.rig .pipe { fill: none; stroke: var(--il-shade2); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.rig .pipe.optional { stroke: var(--il-muted); stroke-width: 2.4; stroke-dasharray: 5 5; stroke-linecap: butt; }
+/* live gas: pipe tint = what the gas carries; particles: N2 white, sample orange, water teal */
+.rig .live path { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.4s; }
+.rig .live [data-k='c'] { stroke: color-mix(in srgb, var(--il-blue) 45%, var(--rig-base)); }
+.rig .live [data-k='s'] { stroke: color-mix(in srgb, var(--il-orange) 40%, var(--rig-base)); }
+.rig .live [data-k='w'] { stroke: color-mix(in srgb, var(--il-teal) 40%, var(--rig-base)); }
+.rig .live [data-k='m'] { stroke: color-mix(in srgb, var(--il-orange) 20%, var(--rig-base)); }
+.rig .humid-on .live [data-k='m'] { stroke: color-mix(in srgb, var(--il-orange) 17%, color-mix(in srgb, var(--il-teal) 18%, var(--rig-base))); }
+.rig .pt { fill: var(--il-paper); }
+.rig .pt.s { fill: color-mix(in srgb, var(--il-orange) 82%, var(--il-ink)); }
+.rig .pt.w { fill: color-mix(in srgb, var(--il-teal) 82%, var(--il-ink)); }
+
+.rig .scope { fill: none; stroke: var(--il-blue); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.rig .scope-grid { fill: none; stroke: var(--il-muted); stroke-width: 1; opacity: 0.45; }
+.rig .liquid { fill: var(--il-teal); opacity: 0.3; transition: opacity 0.3s; }
+.rig .valve .v-open { fill: none; stroke: var(--il-blue); stroke-width: 3; stroke-linecap: round; }
+.rig .valve .v-closed { fill: none; stroke: var(--il-ink); stroke-width: 3; stroke-linecap: round; }
+.rig .valve.open .v-closed,
+.rig .valve.closed .v-open { display: none; }
+
+.rig .bottle, .rig .humid { cursor: pointer; outline: none; }
+.rig .bottle .hit, .rig .humid .hit { fill: transparent; }
+.rig .bottle .glass, .rig .humid .glass { transition: stroke 0.2s; }
+.rig .bottle:hover .glass,
+.rig .bottle:focus-visible .glass,
+.rig .humid:hover .glass,
+.rig .humid:focus-visible .glass { stroke: var(--il-blue); }
+.rig .bottle:focus-visible .hit,
+.rig .humid:focus-visible .hit { stroke: var(--il-blue); stroke-dasharray: 3 4; rx: 8; }
+.rig .bottle.sel .liquid, .rig .humid.on .liquid { opacity: 0.55; }
+.rig .liquid.water { fill: var(--il-blue); }
+.rig .humid { transition: opacity 0.3s; }
+.rig .humid:not(.on) { opacity: 0.55; }
+.rig .humid:not(.on) .glass { stroke-dasharray: 4 4; }
+.rig .humid:not(.on):hover { opacity: 0.85; }
+.rig .bubbles circle { fill: var(--il-paper); stroke: var(--il-blue); stroke-width: 1.2; opacity: 0; }
+.rig .bottle.sel .bubbles circle,
+.rig .humid.on .bubbles circle { animation: rig-bubble 1.35s ease-in infinite; }
+@keyframes rig-bubble {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+.rig figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rig .bottle.sel .bubbles circle, .rig .humid.on .bubbles circle { animation: none; opacity: 1; }
+}
+
+/* flat illustrations in posts (inlined by scripts/illus.ts) */
+/* illustration palette (light = SVG fallbacks); dark overrides */
+:root {
+  --il-ink: #2b2f36; --il-paper: #ffffff; --il-shade: #e9edf2; --il-shade2: #d3dae2; --il-panel: #eef1f5;
+  --il-line: #dde2e8; --il-muted: #9aa3ad; --il-cable: #6b7480; --il-shadow: rgba(30, 40, 55, .10);
+  --il-hl: rgba(255, 255, 255, .65); --il-screen: #1f2a37; --il-glass: rgba(214, 230, 251, .35);
+  --il-blue: #2f74d0; --il-blue-l: #d6e6fb; --il-orange: #ef7d2d; --il-orange-l: #fde3cf;
+  --il-teal: #0ca678; --il-teal-l: #c9f2e3; --il-violet: #6741d9; --il-violet-l: #e5dbff;
+  --il-amber: #f2a600; --il-amber-l: #fff1c4; --il-red: #e03131; --il-green: #37b24d;
+}
+:root[data-theme='dark'] {
+  --il-ink: #d9dee4; --il-paper: #2a2e34; --il-shade: #343940; --il-shade2: #444a53; --il-panel: #1f2226;
+  --il-line: #3a3f46; --il-muted: #727b86; --il-cable: #8a939e; --il-shadow: rgba(0, 0, 0, .35);
+  --il-hl: rgba(255, 255, 255, .07); --il-screen: #11161c; --il-glass: rgba(120, 160, 220, .12);
+  --il-blue: #5b9cf0; --il-blue-l: #1e3150; --il-orange: #f59f5b; --il-orange-l: #4a2f1c;
+  --il-teal: #38d9a9; --il-teal-l: #173d33; --il-violet: #9775fa; --il-violet-l: #2e2550;
+  --il-amber: #fcc419; --il-amber-l: #3d3313; --il-red: #ff6b6b; --il-green: #51cf66;
+}
+.post-detail figure.fig svg.il-inline {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.post-detail figure.fig svg.pl-inline {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+:root {
+  --pl-s1: #84b9f3; --pl-s2: #338ced; --pl-s3: #1b64be; --pl-s4: #0e3d7e; --pl-good: #008a17;
+}
+:root[data-theme='dark'] {
+  --pl-s1: #2f5f9e; --pl-s2: #3f84d8; --pl-s3: #74aff2; --pl-s4: #b9d8fb; --pl-good: #51cf66;
+}
+
+/* ---------- metachow figures (scripts/imss-figs.ts) ----------
+   Tokens from the metachow design system (light / dark). Scoped to the figures so the rest of
+   the blog keeps its current theme until it switches over. */
+.mcf, .rig {
+  --mc-raised: #ffffff; --mc-paper: #f6f5f1; --mc-line: #d9d6cd; --mc-line-strong: #7d848e;
+  --mc-ink: #18202b; --mc-muted: #5a6472;
+  --mc-sky: #1d5ea8; --mc-sky-soft: #dfeaf7; --mc-seal: #b5352a;
+  --mc-ochre: #c47c0c; --mc-teal: #0f7a67; --mc-plum: #c0619f; --mc-ctx: #b9bec5;
+  /* sequential sky ramp, small -> large (4 steps) */
+  --mc-r1: #77b2e1; --mc-r2: #3588c9; --mc-r3: #1c5597; --mc-r4: #18202b;
+  --mc-screen: #18202b;
+  --mc-math: 'STIX Two Text', 'Times New Roman', 'Noto Serif', serif;
+}
+:root[data-theme='dark'] .mcf, :root[data-theme='dark'] .rig {
+  --mc-raised: #1a1f27; --mc-paper: #13171d; --mc-line: #2c333d; --mc-line-strong: #6b7480;
+  --mc-ink: #e6e8eb; --mc-muted: #9aa3ae;
+  --mc-sky: #7aaee8; --mc-sky-soft: #172a40; --mc-seal: #e8705f;
+  --mc-ochre: #e3a14a; --mc-teal: #4fb89f; --mc-plum: #d77fb9; --mc-ctx: #4a525d;
+  --mc-r1: #366197; --mc-r2: #5c8fcb; --mc-r3: #92bded; --mc-r4: #d6e9fc;
+  --mc-screen: #0b0e12;
+}
+.post-detail figure.mcf { margin: 1.6em 0; }
+.mcf-stage {
+  position: relative;
+  background: var(--mc-raised);
+  border: 1px solid var(--mc-line);
+  border-radius: 4px;
+  min-height: 120px;
+}
+.mcf-stage > svg { display: block; width: 100%; height: auto; }
+.mcf svg { font-family: var(--font-sans); }
+.mcf .t { fill: var(--mc-ink); font-size: 14px; }
+.mcf .t-mu { fill: var(--mc-muted); font-size: 13px; }
+.mcf .t-sm { font-size: 12px; }
+.mcf .t-b { font-weight: 600; }
+.mcf .tick-l { fill: var(--mc-ink); font-family: var(--font-mono); font-size: 12px; }
+.mcf .m { font-family: var(--mc-math); font-style: italic; font-size: 1.12em; }
+.mcf .mu { font-family: var(--mc-math); font-style: normal; font-size: 1.12em; }
+.mcf .frame { fill: none; stroke: var(--mc-ink); stroke-width: 1; }
+.mcf .tk { stroke: var(--mc-ink); stroke-width: 1; }
+.mcf .tk-mi { stroke: var(--mc-ink); stroke-width: 0.75; }
+/* line-art kit */
+.mcf .o { fill: var(--mc-raised); stroke: var(--mc-ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.mcf .o-p { fill: var(--mc-paper); stroke: var(--mc-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.mcf .o-ink { fill: var(--mc-ink); stroke: var(--mc-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.mcf .ln { fill: none; stroke: var(--mc-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.mcf .ln-t { fill: none; stroke: var(--mc-ink); stroke-width: 1; stroke-linecap: round; }
+.mcf .ln-mu { fill: none; stroke: var(--mc-line-strong); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.mcf .hair { fill: none; stroke: var(--mc-line); stroke-width: 1; }
+.mcf .card { fill: var(--mc-raised); stroke: var(--mc-line); stroke-width: 1; }
+.mcf .soft { fill: var(--mc-sky-soft); stroke: none; }
+.mcf .f-ink { fill: var(--mc-ink); } .mcf .f-mu { fill: var(--mc-line-strong); } .mcf .f-raised { fill: var(--mc-raised); }
+.mcf .f-sky { fill: var(--mc-sky); } .mcf .s-sky { fill: none; stroke: var(--mc-sky); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mcf .f-seal { fill: var(--mc-seal); } .mcf .s-seal { fill: none; stroke: var(--mc-seal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mcf .f-ochre { fill: var(--mc-ochre); } .mcf .s-ochre { fill: none; stroke: var(--mc-ochre); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mcf .f-teal { fill: var(--mc-teal); } .mcf .s-teal { fill: none; stroke: var(--mc-teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mcf .f-plum { fill: var(--mc-plum); } .mcf .scr { fill: var(--mc-screen); stroke: var(--mc-ink); stroke-width: 1.5; } .mcf .f-ctx { fill: var(--mc-ctx); }
+.mcf .dash { stroke-dasharray: 5 4; }
+.mcf .dot { stroke-dasharray: 1 3.5; }
+.mcf .band-s { fill: var(--mc-ochre); opacity: 0.14; }
+.mcf .band-w { fill: var(--mc-teal); opacity: 0.14; }
+.mcf .r1 { stroke: var(--mc-r1); } .mcf .r2 { stroke: var(--mc-r2); } .mcf .r3 { stroke: var(--mc-r3); } .mcf .r4 { stroke: var(--mc-r4); }
+.mcf .rf1 { fill: var(--mc-r1); } .mcf .rf2 { fill: var(--mc-r2); } .mcf .rf3 { fill: var(--mc-r3); } .mcf .rf4 { fill: var(--mc-r4); }
+.mcf .curve { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.mcf-replay {
+  position: absolute; top: 8px; right: 8px;
+  padding: 2px 8px; font: 12px/18px var(--font-sans);
+  color: var(--mc-muted); background: var(--mc-raised);
+  border: 1px solid var(--mc-line-strong); border-radius: 2px;
+  cursor: pointer; opacity: 0; transition: opacity 0.3s;
+}
+.mcf-stage.done .mcf-replay { opacity: 1; }
+.mcf-replay:hover { color: var(--mc-ink); }
+.mcf-replay:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--mc-raised), 0 0 0 4px var(--mc-sky); }
+
+/* the rig schematic: same tokens through its --il-* variables, flat (no shadows) */
+.rig {
+  --il-ink: var(--mc-ink); --il-paper: var(--mc-raised); --il-shade: var(--mc-paper); --il-shade2: var(--mc-line);
+  --il-panel: var(--mc-paper); --il-line: var(--mc-line); --il-muted: var(--mc-line-strong); --il-cable: var(--mc-muted);
+  --il-shadow: transparent; --il-hl: transparent; --il-screen: var(--mc-ink); --il-glass: color-mix(in srgb, var(--mc-sky-soft) 40%, transparent);
+  --il-blue: var(--mc-sky); --il-blue-l: var(--mc-sky-soft); --il-orange: var(--mc-ochre); --il-orange-l: color-mix(in srgb, var(--mc-ochre) 18%, var(--mc-raised));
+  --il-teal: var(--mc-teal); --il-teal-l: color-mix(in srgb, var(--mc-teal) 18%, var(--mc-raised));
+  --il-violet: var(--mc-sky); --il-violet-l: var(--mc-sky-soft); --il-amber: var(--mc-ochre); --il-amber-l: color-mix(in srgb, var(--mc-ochre) 18%, var(--mc-raised));
+  --il-red: var(--mc-seal); --il-green: var(--mc-teal);
+}
+:root[data-theme='dark'] .rig { --il-screen: #0d1116; }
+.rig .rig-stage { background: var(--mc-raised); border: 1px solid var(--mc-line); border-radius: 4px; }
+.rig svg { border-radius: 4px; }

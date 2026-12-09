@@ -23,9 +23,10 @@ interface Props {
 
 const { post, next } = Astro.props;
 const { Content } = await render(post);
+const lang = post.data.lang ?? (/[\u4e00-\u9fff]/.test(post.data.title) ? 'zh-CN' : 'en');
 ---
 
-<Base title={post.data.title} description={excerpt(post)}>
+<Base title={post.data.title} description={excerpt(post)} lang={lang} article={{ date: post.data.date, tags: post.data.tags }}>
   <article class="post-detail">
     <h1 class="post-title">{post.data.title}</h1>
     <div class="post-date">

@@ -11,16 +11,19 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 interface Props {
   title?: string;
   description?: string;
+  lang?: string;
+  /** set on post pages: adds article meta tags and JSON-LD for search engines */
+  article?: { date: Date; tags: string[] };
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props;
+const { title, description = SITE_DESCRIPTION, lang = 'en', article } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const bg = await getImage({ src: sidebarBg, width: 900, format: 'webp' });
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,6 +53,27 @@ const bg = await getImage({ src: sidebarBg, width: 900, format: 'webp' });
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && <meta property="article:published_time" content={article.date.toISOString()} />}
+    {article?.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    {
+      article && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: title,
+            description,
+            datePublished: article.date.toISOString(),
+            inLanguage: lang,
+            keywords: article.tags.join(', '),
+            url: canonical.href,
+            author: { '@type': 'Person', name: SITE_TITLE, url: Astro.site?.href },
+          })}
+        />
+      )
+    }
   </head>
   <body style={`--sidebar-bg: url(${bg.src})`}>
     <Sidebar />
@@ -60,6 +84,9 @@ const bg = await getImage({ src: sidebarBg, width: 900, format: 'webp' });
     </main>
     <script>
       import '../scripts/compare';
+      import '../scripts/rig';
+      import '../scripts/illus';
+      import '../scripts/imss-figs';
     </script>
     <!-- GoatCounter page views; localhost visits are ignored by count.js. -->
     <script is:inline data-goatcounter="https://metachow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

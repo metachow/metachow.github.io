@@ -10,6 +10,8 @@ const posts = defineCollection({
       date: z.coerce.date(),
       description: z.string().optional(),
       tags: z.array(z.string()).default([]),
+      // page language; posts whose title has Chinese characters default to zh-CN, others to en
+      lang: z.string().optional(),
       cover: image().optional(),
       // Standalone pages like About live here too, but stay off the post list, archives and RSS.
       listed: z.boolean().default(true),
