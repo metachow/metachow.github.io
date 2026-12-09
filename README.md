@@ -34,3 +34,7 @@ npm run build    # output in dist/
 - `src/components/Sidebar.astro` — sidebar, nav and mobile menu
 - `src/consts.ts` — site title, description and nav items
 - `src/assets/sidebar-bg.jpg` — sidebar background (blurred live by CSS)
+
+## License
+
+Posts (text, the author's own figures and data) are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Images, scans and quotations credited to other sources keep their own terms.

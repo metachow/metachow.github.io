@@ -537,6 +537,27 @@ img {
   margin-top: 8px;
 }
 
+.post-license {
+  margin: 32px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.post-license a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-copyright {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
 .post-content h1,
 .post-content h2,
 .post-content h3,

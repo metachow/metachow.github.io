@@ -6,7 +6,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Sidebar from '../components/Sidebar.astro';
 import sidebarBg from '../assets/sidebar-bg.jpg';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { LICENSE, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 interface Props {
   title?: string;
@@ -70,6 +70,7 @@ const bg = await getImage({ src: sidebarBg, width: 900, format: 'webp' });
             keywords: article.tags.join(', '),
             url: canonical.href,
             author: { '@type': 'Person', name: SITE_TITLE, url: Astro.site?.href },
+            license: LICENSE.url,
           })}
         />
       )

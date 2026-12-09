@@ -3,6 +3,7 @@ import 'katex/dist/katex.min.css';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { LICENSE, SITE_TITLE } from '../../consts';
 import { excerpt, formatDate, getListedPosts, tagSlug, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
@@ -37,6 +38,21 @@ const lang = post.data.lang ?? (/[\u4e00-\u9fff]/.test(post.data.title) ? 'zh-CN
     <div class="post-content">
       <Content />
     </div>
+    {
+      post.data.listed && (
+        <p class="post-license">
+          {lang.startsWith('zh') ? (
+            <>
+              © {post.data.date.getFullYear()} {SITE_TITLE}。本文采用 <a href={LICENSE.url} rel="license noopener" target="_blank">{LICENSE.name}</a> 许可：转载或改编请署名并附原文链接，不得用于商业目的，改编后的作品须以相同许可发布。注明了其他来源的图片和引文，以其来源的条款为准。
+            </>
+          ) : (
+            <>
+              © {post.data.date.getFullYear()} {SITE_TITLE}. Licensed under <a href={LICENSE.url} rel="license noopener" target="_blank">{LICENSE.name}</a>: you may share and adapt it with credit and a link back, for non-commercial purposes, under the same licence. Images and quotations credited to other sources keep their own terms.
+            </>
+          )}
+        </p>
+      )
+    }
     {
       post.data.tags.length > 0 && (
         <div class="post-tags">
